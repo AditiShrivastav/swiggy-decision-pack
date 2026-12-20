@@ -1,0 +1,11 @@
+pick_1 = Biryani
+pick_2 = South Indian
+pick_3 = Mughlai
+pick_1_score = 0.8050
+pick_2_score = 0.3730
+pick_3_score = 0.2326
+top3_demand = Biryani; North Indian; South Indian
+top3_quality = Desserts; Bakery; Biryani
+top3_headroom = Biryani; Mughlai; Bakery
+stable_in_all_four = Biryani
+count_stable_in_all_four = 1
