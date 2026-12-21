@@ -48,4 +48,4 @@ sum of price_for_two = 800700
 
 ## AI assistance disclosure
 
-Claude (an AI assistant) helped with these parts: `code/part_a.py`, `code/part_b.py`, `code/part_c.py` (including the generated findings, chart spec, memo and grounding pack), this README, and the first draft of `agent/agent_spec.md`. `generate_data.py` and `helpers.py` are the files supplied with the brief, unchanged. Every number comes from running the code. For Part D, the baseline run and run 1 were done with fresh Claude instances and pasted verbatim; the verification log checks every claim against the committed outputs. No personal information was used.
+Claude (an AI assistant) helped with these parts: `code/part_a.py`, `code/part_b.py`, `code/part_c.py`, this README, and the first draft of `agent/agent_spec.md`. `generate_data.py` and `helpers.py` are the files supplied with the brief, unchanged. Every number comes from running the code. For Part D, the baseline run and run 1 were done with fresh Claude instances and pasted verbatim; the verification log checks every claim against the committed outputs. No personal information was used.
