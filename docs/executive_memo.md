@@ -2,7 +2,7 @@
 
 To: Category Lead
 
-**Problem.** The category team must choose three cuisines to invest in next across eight Tier-1 cities. The cleaned data covers 1257 listings and 480255 orders a month; we need to know which cuisines to back and how sure we are.
+**Problem.** The category team must choose three cuisines to invest in next across eight Tier-1 cities. The cleaned data covers 1257 listings and 480255 orders a month; onboarding and catalog effort is limited, so each pick has to earn its place, and we need to know which cuisines to back and how sure we are.
 
 **Challenge.** The raw extract had 45 duplicate rows, 109 blank ratings and 13 impossible prices, all repaired by fixed rules. The statistical caution is that the data is one monthly snapshot and shows association only; why a cuisine sells more is cause unknown.
 

@@ -151,7 +151,7 @@ def main():
     M = ["# Executive memo", "", "To: Category Lead", "",
          f"**Problem.** The category team must choose three cuisines to invest in next across eight Tier-1 cities. "
          f"The cleaned data covers {f(A['tier1_rows'])} listings and {f(A['total_monthly_orders'])} orders a month; "
-         "we need to know which cuisines to back and how sure we are.", "",
+         "onboarding and catalog effort is limited, so each pick has to earn its place, and we need to know which cuisines to back and how sure we are.", "",
          f"**Challenge.** The raw extract had {f(A['duplicate_rows'])} duplicate rows, {f(A['blank_rating'])} blank ratings and "
          f"{f(A['impossible_price'])} impossible prices, all repaired by fixed rules. The statistical caution is that the data is one monthly "
          "snapshot and shows association only; why a cuisine sells more is cause unknown.", "",
