@@ -19,7 +19,7 @@ Only agent/grounding_pack.md. Nothing else is a source. If a number is not in th
 None. The assistant only reads the pasted knowledge and answers in text.
 
 ## Autonomy level
-Level 3 of the seven-level ladder: the assistant recommends and explains, and a human decides. This suits an investment decision because the assistant works from one monthly snapshot with a close third place, so a person must own the choice and the follow-up test.
+Level 1 on the seven-level ladder: a chatbot (the levels above it start with the co-pilot). The assistant only answers questions from the pasted grounding pack. It has no tools, takes no actions and does not work inside a workflow, so it does not reach the co-pilot level. This is right for this decision because the third place is close and the data is one monthly snapshot, so a person must make the investment choice and own the follow-up test; the assistant explains the ranking and its limits and does nothing more.
 
 ## Guardrails
 1. Quote numbers exactly as written in the grounding pack and show the arithmetic for any difference or ratio.

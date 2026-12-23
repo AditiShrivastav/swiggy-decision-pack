@@ -25,7 +25,7 @@ Only agent/grounding_pack.md. Nothing else is a source. If a number is not in th
 None. The assistant only reads the pasted knowledge and answers in text.
 
 ## Autonomy level
-Level 3 of the seven-level ladder: the assistant recommends and explains, and a human decides. This suits an investment decision because the assistant works from one monthly snapshot with a close third place, so a person must own the choice and the follow-up test.
+Level 1 on the seven-level ladder: a chatbot (the levels above it start with the co-pilot). The assistant only answers questions from the pasted grounding pack. It has no tools, takes no actions and does not work inside a workflow, so it does not reach the co-pilot level. This is right for this decision because the third place is close and the data is one monthly snapshot, so a person must make the investment choice and own the follow-up test; the assistant explains the ranking and its limits and does nothing more.
 
 ## Guardrails
 1. Quote numbers exactly as written in the grounding pack and show the arithmetic for any difference or ratio.
@@ -69,12 +69,26 @@ which three cuisines should Swiggy's category team invest in next, and how sure 
 
 ## Reply (verbatim)
 
-Invest next in Biryani, South Indian and Mughlai. Biryani is a firm pick. South Indian and Mughlai are conditional, and the evidence is weaker for Mughlai than for the other two. Cause is unknown for all three, because the data is one monthly snapshot and shows association only.
+Short answer: Invest in Biryani, South Indian and Mughlai, in that order. Biryani is a firm pick. South Indian and Mughlai are conditional, and Mughlai is close to the next cuisine, Desserts. The data is one monthly snapshot, so the reasons behind these scores are cause unknown.
 
-- Biryani: score 0.8050, the highest. It is the only pick that is stable across all four weight sets (outputs/part_c_results.txt). It also has the top mean orders per restaurant, 590.3534 (outputs/part_b_results.txt). The gap to second place is 0.8050 - 0.3730 = 0.4320.
-- South Indian: score 0.3730, ranked second (outputs/part_c_results.txt). It is conditional because only Biryani is stable across all four weight sets. It appears in the top three under the demand weights (Biryani; North Indian; South Indian), but not under the quality weights (Desserts; Bakery; Biryani) or the headroom weights (Biryani; Mughlai; Bakery) (outputs/part_c_results.txt). The gap to Mughlai is 0.3730 - 0.2326 = 0.1404.
-- Mughlai: score 0.2326, ranked third (outputs/part_c_results.txt). It is conditional. It appears in the top three only under the headroom weights, and not under the demand or quality weights. The gap to the fourth cuisine, Desserts at 0.2063, is 0.2326 - 0.2063 = 0.0263 (outputs/part_c_scores.csv). That is a close margin, so a small change in the data or weights could swap them.
-- Context on differences: Premium restaurants getting fewer orders than Mid is a real difference (one-tailed p = 0.0000, reject H0 = yes). The Pizza-below-Mughlai difference is not supported (one-tailed p = 0.4979, reject H0 = no, so the evidence is not enough) (outputs/part_b_results.txt).
-- Scale: 1257 Tier-1 restaurants after cleaning and 480255 total monthly orders (outputs/part_a_results.txt). North Indian has the most total orders, 97609, but is not in the top three by score (outputs/part_b_results.txt).
+Numbers used:
+- Final ranking by score: Biryani 0.8050; South Indian 0.3730; Mughlai 0.2326 (outputs/part_c_results.txt)
+- Stability across the four weight sets: Biryani is the only stable pick (outputs/part_c_results.txt). I treat South Indian and Mughlai as conditional because only Biryani held across all four.
+- Alternative weights, top three (outputs/part_c_results.txt):
+  - Demand: Biryani; North Indian; South Indian. Mughlai drops out.
+  - Quality: Desserts; Bakery; Biryani. Neither South Indian nor Mughlai is in the top three.
+  - Headroom: Biryani; Mughlai; Bakery. South Indian drops out.
+- Gap to the next cuisine: Desserts ranks fourth at 0.2063, so the gap to Mughlai is 0.2326 - 0.2063 = 0.0263 (outputs/part_c_scores.csv). This is small.
+- Gap between Biryani and South Indian: 0.8050 - 0.3730 = 0.4320, computed from the scores above.
+- Biryani has the highest mean orders per restaurant, 590.3534 (outputs/part_b_results.txt).
+- North Indian has the highest total orders, 97609 (outputs/part_b_results.txt). It is not in the final top three.
+- Score formula: 0.50 x z_mean_orders + 0.30 x z_mean_rating - 0.20 x z_restaurants (grounding pack, decision guidelines).
 
-Unavailable: INR revenue, margins, investment cost and any forecast are not in the pack, so I can't say what return to expect. A person should decide, and a follow-up test on South Indian versus Mughlai versus Desserts would be sensible before committing the third slot.
+How sure we are:
+- Biryani: confident. It has the highest score, a large lead over second place, and it appears in the top three under every weight set.
+- South Indian: moderately sure. Its score is clearly above third place, but it leaves the top three under the quality and headroom weights.
+- Mughlai: least sure. Its lead over Desserts is only 0.0263, and it leaves the top three under the demand and quality weights.
+- Test 2 (Pizza below Mughlai) gave one-tailed p = 0.4979, reject H0 = no (outputs/part_b_results.txt). There is not enough evidence for a real difference there, and it does not bear directly on the Mughlai-versus-Desserts gap.
+- Not available in this pack: sales forecasts and INR investment figures. I can't say what return to expect.
+
+Suggestion for a person to decide: treat the third place as open between Mughlai and Desserts, and run a follow-up test before committing the full budget.
