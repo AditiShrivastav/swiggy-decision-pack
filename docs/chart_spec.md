@@ -67,4 +67,4 @@ Three charts. None is drawn or submitted; each is specified and backed by its ta
 
 ## Dashboard layout
 
-One page with Chart 1 on the left as the main view, Chart 2 at the top right and Chart 3 at the bottom right. Chart 1 filters the others: clicking a cuisine bar highlights that cuisine's point in Chart 3 and shows its price-tier split in Chart 2. The reader gets one filter, a city selector for the eight Tier-1 cities, which re-computes all three charts for that city.
+The layout is tiled, not floating: three fixed panels that do not overlap, so the reader can compare them side by side. Chart 1 is on the left as the main view, Chart 2 at the top right and Chart 3 at the bottom right. Chart 1 filters the others: clicking a cuisine bar highlights that cuisine's point in Chart 3 and shows its price-tier split in Chart 2. The reader gets one filter, a city selector for the eight Tier-1 cities, which re-computes all three charts for that city.
